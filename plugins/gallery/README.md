@@ -12,6 +12,14 @@
 
 页面上的「本地 / 网页」切换只影响当前这次浏览，默认来源在设置页里改。
 
+## 界面
+
+| 本地网格 | 大图翻页 | 收藏 | 网页来源 | 设置 |
+| --- | --- | --- | --- | --- |
+| ![](docs/01-local-grid.png) | ![](docs/02-viewer.png) | ![](docs/03-favorites.png) | ![](docs/05-web.png) | ![](docs/04-settings.png) |
+
+截图来自 `dev-host` 调试宿主（Android 14 模拟器）。
+
 ## 实现要点
 
 - 入口 `PluginEntry.register()` 只登记 Tab、设置行和设置页，不建对象、不发请求、不扫磁盘。
