@@ -1,0 +1,16 @@
+// 调试宿主与正式宿主都已包含这些运行库；插件只声明，不打进 DEX。
+// coil-network-ktor3 依赖 ktor 的 HTTP 引擎，正式宿主带的是 android 引擎，
+// 调试宿主只引了 ktor-client-core，所以这里把同一个引擎补进调试 APK。
+dependencies {
+    runtimeOnly 'com.squareup.okhttp3:okhttp:3.12.11'
+    runtimeOnly 'io.coil-kt.coil3:coil:3.6.3'
+    runtimeOnly 'io.coil-kt.coil3:coil-compose:3.6.3'
+    runtimeOnly 'io.coil-kt.coil3:coil-network-ktor3:3.6.3'
+    runtimeOnly 'io.ktor:ktor-client-android:3.1.0'
+}
+
+// jsoup 属于宿主导出的 SDK 库，编译期是 compileOnly；单元测试要跑真实解析，
+// 所以只在测试运行时补上同一份快照。
+dependencies {
+    testRuntimeOnly rootProject.fileTree('sdk/libs') { include '*jsoup*.jar' }
+}

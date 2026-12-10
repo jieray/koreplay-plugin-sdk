@@ -1,0 +1,9 @@
+{
+  "pluginId": "gallery",
+  "pluginVersion": "1.0.0",
+  "title": "图库",
+  "description": "浏览本地目录或网页中的图片：网格缩略图、大图翻页与缩放、收藏和最近浏览。",
+  "requires": ["ui"],
+  "capabilities": ["web.browse", "local.images"],
+  "abis": ["arm64-v8a", "armeabi-v7a"]
+}
