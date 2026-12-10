@@ -22,6 +22,8 @@ android {
 def modules = rootProject.project(':plugins').subprojects.sort { it.name }
 dependencies {
     implementation files(rootProject.file('sdk/libs/koreplay-api.jar'))
+    // The official host ships jsoup; the debug host must provide it too for plugins that parse pages.
+    implementation files(rootProject.fileTree('sdk/libs') { include '*jsoup*.jar' })
     implementation platform('androidx.compose:compose-bom:2026.09.00')
     implementation 'androidx.compose.material3:material3'
     implementation 'androidx.compose.material:material-icons-extended'
